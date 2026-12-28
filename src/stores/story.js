@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { NODES } from '@/story/graph.js'
 import { choose, finishGame, newRun, openChoices, rewind } from '@/story/engine.js'
+import { reportEnding } from '../hub.js'
 
 export const useStoryStore = defineStore('story', {
   state: () => ({
@@ -23,7 +24,10 @@ export const useStoryStore = defineStore('story', {
     leave() { this.run = null },
     note() {
       const { ending } = NODES[this.run.node]
-      if (ending) this.endings[ending] = (this.endings[ending] ?? 0) + 1
+      if (ending) {
+        if (!this.endings[ending]) reportEnding(ending) // Game Book Hub: откритият финал в профила
+        this.endings[ending] = (this.endings[ending] ?? 0) + 1
+      }
       const fresh = this.run.clues.filter((c) => !this.known.includes(c))
       if (fresh.length) this.known.push(...fresh)
     },

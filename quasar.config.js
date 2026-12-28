@@ -31,13 +31,13 @@ const preloadFirstPage = {
 }
 
 export default defineConfig(() => ({
-  boot: ['update', 'i18n', 'icons'],
+  boot: ['gbh', 'update', 'i18n', 'icons'], // 'gbh' първи: прогресът от облака на хъба идва преди store-овете
   css: ['app.scss'],
   htmlVariables: { site },
 
   build: {
     vueRouterMode: 'hash', // 'history' needs a server rewrite to index.html
-    // publicPath: '/casino/',
+    publicPath: './', // Game Book Hub: работи и под gamebookhub.com/gamblingzone/
     extendViteConf(conf) {
       // Fonts and pictures stay separate files: inlined, every visitor would download them, needed or not.
       conf.build.assetsInlineLimit = (file) => (/\.(woff2|webp)$/.test(file) ? false : undefined)

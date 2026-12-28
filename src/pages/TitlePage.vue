@@ -2,6 +2,7 @@
   <main class="title felt-cards">
     <SceneView name="city" weather="snow" :title="tm('story.lines')" class="view" />
     <div class="shade" />
+    <HubBack float />
     <h1 class="sr">{{ $t('story.title') }}</h1>
 
     <div class="corner">
@@ -32,6 +33,7 @@
 </template>
 
 <script setup>
+import HubBack from '@/components/HubBack.vue'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SceneView, { preloadScene } from '@/components/ui/SceneView.vue'
