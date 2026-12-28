@@ -11,7 +11,7 @@
       <span class="ch">{{ $t(`story.chapter.${node.ch}`) }}<span class="steps" aria-hidden="true"><i v-for="c in CHAPTERS" :key="c" :class="{ past: CHAPTERS.indexOf(c) <= CHAPTERS.indexOf(node.ch) }" /></span></span>
       <q-space />
       <span v-if="story.run.flags.reveal" class="dev"><small>{{ $t('story.hud.dev') }}</small><b class="display">{{ story.run.dev }}<i>/10</i></b><q-tooltip>{{ $t('story.journal.dev') }}</q-tooltip></span>
-      <span class="you"><img :src="SCENES[mine === 'm' ? 'him' : 'her']" alt="" :class="{ dark: mine === 'm' }"><span><small>{{ $t('story.hud.you') }}</small><b>{{ me }}</b></span></span>
+      <span class="you"><img :src="SMALL[mine === 'm' ? 'him' : 'her']" alt="" :class="{ dark: mine === 'm' }"><span><small>{{ $t('story.hud.you') }}</small><b>{{ me }}</b></span></span>
       <button :key="story.run.trust" type="button" class="bond" :class="moved" :aria-label="`${$t('story.hud.trusts', { name: partner })} ${$t('story.hud.outOf', { n: story.run.trust })}`" @click="journal = true">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" /><circle cx="24" cy="24" r="21" class="arc" pathLength="10" :stroke-dasharray="`${story.run.trust} 10`" /><text x="24" y="31">{{ story.run.trust }}</text></svg>
         <span class="gt-sm"><small>{{ $t('story.hud.trusts', { name: partner }) }}</small><b>{{ $t('story.hud.outOf', { n: story.run.trust }) }}</b></span><b class="lt-md">{{ partner }}</b>
@@ -69,7 +69,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
-import SceneView, { SCENES, preloadScene } from '@/components/ui/SceneView.vue'
+import SceneView, { SMALL, preloadScene } from '@/components/ui/SceneView.vue'
 import StoryGame from '@/components/story/StoryGame.vue'
 import EndPanel from '@/components/story/EndPanel.vue'
 import JournalPanel from '@/components/story/JournalPanel.vue'

@@ -10,11 +10,13 @@ const files = import.meta.glob('@/assets/scenes/*.webp', { eager: true, import: 
 const maps = import.meta.glob('@/assets/depth/*.webp', { eager: true, import: 'default', query: '?url' })
 const byName = (all) => Object.fromEntries(Object.entries(all).map(([p, url]) => [p.split('/').pop().replace('.webp', ''), url]))
 export const SCENES = byName(files)
+/** The same frames at 480 px, for lists and portraits. */
+export const SMALL = byName(import.meta.glob('@/assets/small/*.webp', { eager: true, import: 'default', query: '?url' }))
 const DEPTHS = byName(maps)
 
 /** Fetches a scene ahead of time, so the next page opens without a flash. */
 export function preloadScene(name) {
-  if (!SCENES[name]) return
+  if (!SCENES[name] || navigator.connection?.saveData) return
   for (const src of [SCENES[name], DEPTHS[name]].filter(Boolean)) { const i = new Image(); i.src = src }
 }
 </script>

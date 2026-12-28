@@ -6,7 +6,7 @@
       <p>{{ $t('story.archive.endLead') }}</p>
       <ul class="ends">
         <li v-for="e in ENDINGS" :key="e" :class="{ found: story.endings[e] }">
-          <img :src="SCENES[NODES[`end_${e}`].img]" alt="" loading="lazy">
+          <img :src="SMALL[NODES[`end_${e}`].img]" alt="" loading="lazy">
           <div>
             <template v-if="story.endings[e]">
               <strong class="display">{{ book?.[`end_${e}`].title }}</strong>
@@ -34,7 +34,7 @@
 
 <script setup>
 import { shallowRef, watch } from 'vue'
-import { SCENES } from '@/components/ui/SceneView.vue'
+import { SMALL } from '@/components/ui/SceneView.vue'
 import { CLUES, ENDINGS, NODES } from '@/story/graph.js'
 import { loadBook } from '@/story/load.js'
 import { useStoryStore } from '@/stores/story.js'

@@ -3,13 +3,22 @@
   <head>
     <title><%= productName %></title>
     <meta charset="utf-8">
-    <meta name="description" content="<%= productDescription %>">
+    <meta name="description" content="Книга-игра с казино. София, 2135 година: градът залага на всичко, а тази нощ залага на теб.">
     <meta name="format-detection" content="telephone=no">
     <meta name="theme-color" content="#060D13">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= productName %>">
+    <meta property="og:description" content="Книга-игра с казино. София, 2135 година: градът залага на всичко, а тази нощ залага на теб.">
+    <meta property="og:locale" content="bg_BG">
+    <% if (site) { %><meta property="og:url" content="<%= site %>/">
+    <meta property="og:image" content="<%= site %>/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image"><% } %>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
   </head>
-  <body>
+  <body style="background: #060d13">
     <!-- quasar:entry-point -->
   </body>
 </html>

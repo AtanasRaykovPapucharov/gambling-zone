@@ -36,3 +36,13 @@ it('every literal key used in the code exists', () => {
   }
   expect(missing).toEqual([])
 })
+
+it('every icon named in a template is bundled', () => {
+  const known = readFileSync('src/boot/icons.js', 'utf8')
+  const files = readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.vue'))
+  for (const f of files) {
+    const text = readFileSync(`src/${f}`, 'utf8')
+    const used = [...text.matchAll(/<q-icon name="(\w+)"|<q-btn[^>]*?[\s:]icon="([^"]+)"/g)].flatMap((m) => (m[1] ? [m[1]] : /^\w+$/.test(m[2]) ? [m[2]] : [...m[2].matchAll(/'(\w+)'/g)].map((x) => x[1])))
+    for (const name of used) expect(known, `${f}: ${name}`).toContain(`${name}: mat`)
+  }
+})

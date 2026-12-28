@@ -44,7 +44,7 @@
         <ul>
           <li v-for="g in TRIALS" :key="g.type">
             <router-link :to="{ name: 'trial', params: { type: g.type } }" class="play">
-              <span class="view"><img :src="SCENES[g.img]" alt="" loading="lazy"></span>
+              <span class="view"><img :src="SMALL[g.img]" alt="" loading="lazy"></span>
               <span class="cap"><strong class="display">{{ $t(`story.trial.name.${g.type}`) }}</strong><span class="edge">{{ $t(`story.trial.kind.${g.type}`) }}</span></span>
             </router-link>
           </li>
@@ -79,7 +79,7 @@
 
 <script setup>
 import { computed, ref } from 'vue'
-import SceneView, { SCENES } from '@/components/ui/SceneView.vue'
+import SceneView, { SMALL } from '@/components/ui/SceneView.vue'
 import GameThumb from '@/components/ui/GameThumb.vue'
 import GameInfoDialog from '@/components/info/GameInfoDialog.vue'
 import { CATEGORIES, GAMES } from '@/data/games.js'
