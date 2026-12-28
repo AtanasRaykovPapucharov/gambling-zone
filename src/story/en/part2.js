@@ -106,7 +106,7 @@ export default {
   pawn: {
     p: ({ y, P, f }) => [
       f.heard && 'The song walks with you for a long time after it has ended.',
-      f.caught && `Your palm still burns from ${y('her', 'his')} wrist. ${f.notebook ? '' : 'Sava’s notebook is somewhere on the rails, and the snow is already reading it.'}`,
+      f.caught && `Your palm still burns from ${y('her', 'his')} wrist. ${f.lostBook ? 'Sava’s notebook is somewhere on the rails, and the snow is already reading it.' : ''}`,
       f.let && `${P} caught hold of the edge alone, at the last instant. ${y('Her', 'His')} palms are bleeding. ${y('She', 'He')} doesn’t mention it. You’d rather ${y('she', 'he')} had.`,
       f.mercy && 'The tall one took your hand, got up and looked at it for a long while. “There’s nowhere to write that down,” he said.',
       f.pressed && '“About the two of you?” he repeated, and laughed with a split lip. “It says one of you will betray the other. The only question is whether before breakfast or after.”',

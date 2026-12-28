@@ -132,7 +132,7 @@ async function go() {
   &:hover:not(:disabled), &.hover { filter: brightness(1.35); box-shadow: inset 0 0 0 2px var(--amber); }
   &:disabled { cursor: default; }
   &.win { box-shadow: inset 0 0 0 4px var(--amber); }
-  &.line { border: 0; z-index: 2; border-radius: 40%; &:hover:not(:disabled) { background: rgba(255, 182, 92, 0.75) !important; } }
+  &.line { border: 0; z-index: 2; border-radius: 40%; &:hover:not(:disabled) { background: rgba(var(--accent), 0.75) !important; } }
 }
 .diamond { width: 26px; height: 26px; transform: rotate(45deg); border: 1px solid var(--text); }
 .on { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 3; pointer-events: none; }

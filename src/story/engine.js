@@ -53,7 +53,10 @@ export function choose(run, id) {
   if (!c || (c.if && !c.if(view(run)))) return run
   run.path.push({ node: run.node, choice: id, odds: c.odds })
   run.dev = clamp(run.dev + deviation(c.odds), 0, 10)
-  if (c.drop) delete run.flags[c.drop]
+  if (c.drop && run.flags[c.drop]) {
+    delete run.flags[c.drop]
+    run.flags.lostBook = true
+  }
   effects(run, c.do)
   if (c.set) Object.assign(run, c.set)
   return enter(run, c.to)

@@ -114,7 +114,7 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
   line { stroke: rgba(233, 238, 240, 0.18); vector-effect: non-scaling-stroke; }
   .aim { stroke: var(--mint); stroke-width: 2px; stroke-dasharray: 8 7; }
   .curve { fill: none; stroke: var(--amber); stroke-width: 4px; vector-effect: non-scaling-stroke; }
-  .area { fill: rgba(255, 182, 92, 0.18); }
+  .area { fill: rgba(var(--accent), 0.18); }
   &.crashed { animation: jolt 0.3s; .curve { stroke: #ff8d84; } .area { fill: rgba(198, 42, 50, 0.3); } .now { color: #ffb3ac; } }
 }
 @keyframes jolt { 25% { transform: translate(-7px, 3px); } 50% { transform: translate(6px, -4px); } 75% { transform: translate(-3px, 2px); } }

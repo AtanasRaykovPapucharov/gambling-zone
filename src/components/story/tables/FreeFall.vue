@@ -46,7 +46,7 @@ function start() {
 function tick(now) {
   const s = (now - from) / 1000
   ribs.value = -(120 * s + 95 * s * s) % 700 + 700
-  level.value = 43 - 0.33 * s * s
+  level.value = 43 - 0.115 * s * s
   const d = DOORS.find(([at, length]) => s >= at && s <= at + length)
   door.value = d ? 150 - ((s - d[0]) / d[1]) * 300 : 200
   if (s > LAST) finish('lose')

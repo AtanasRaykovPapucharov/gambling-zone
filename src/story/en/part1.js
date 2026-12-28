@@ -43,7 +43,7 @@ export default {
           'They say the Balkan has four thousand machines and only one dealer whose hands are worth watching. They exaggerate. There are three such dealers. But people do come a long way for your hands.',
           y('You learned the trade from a man with no thumb, at a table in Poduyane, by the light of a street lamp. A card, he used to say, is the only animal that can’t be tamed, only invited. You’ve been inviting them for eleven years.',
             'Before you picked up cards you wrote equations. Then one day you stopped believing in anything that couldn’t be touched, and left the tower for this cloth. A card, at least, doesn’t claim to understand you. You’ve been inviting them for ten years.'),
-          'At the start of the shift there is a folded sheet of paper under your deck. Real paper, cream, with fibres in it. Somebody has walked past a hundred and sixty cameras to leave you a time, a table and three words.',
+          'At the start of the shift there is a folded sheet of paper under your deck. Real paper, cream, with fibres in it. Somebody has walked past a hundred and sixty cameras to leave you a time, a table and four words.',
         ],
         manager: [
           'The manager of the great hall doesn’t play, doesn’t drink and doesn’t sit down. You know the names of all the waiters, the length of all the debts and which tap in the kitchen drips. They say the Balkan stands on money. Nonsense. It stands on somebody remembering to change the bulb above the stairs.',
@@ -92,7 +92,7 @@ export default {
   look: {
     p: () => [
       'In the middle of the hall, under a glass dome, there is a church.',
-      'It is older than the dome, older than the casino, older than the word “Bulgaria”. The Rotunda of St George: a small round body of red brick, seventeen centuries without a twitch. When the Balkan was built the law forbade pulling it down. So Arnaudov built the casino around it. Now the oldest building in the city sits on the gaming floor like a ball that will never land.',
+      'It is older than the dome, older than the casino, older than the word “Bulgaria”. The Rotunda of St George: a small round body of red brick, eighteen centuries without a twitch. When the Balkan was built the law forbade pulling it down. So Arnaudov built the casino around it. Now the oldest building in the city sits on the gaming floor like a ball that will never land.',
       'Tourists take pictures. They say it brings luck. There are forehead marks on the glass.',
       'That is when you notice the woman by the columns. A dark grey uniform without a single badge, because nobody asks for badges. Captain Rada Zhecheva, security. She isn’t watching the players. She is watching the way people move between the tables, as a doctor watches not the patient but his shadow on the wall.',
       'For a moment her eyes rest on you. She doesn’t recognise you. She simply adds you.',

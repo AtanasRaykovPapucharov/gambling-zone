@@ -15,7 +15,7 @@ export function useRound(game) {
   const { t, locale } = useI18n()
   const $q = useQuasar()
   const busy = ref(false)
-  const result = reactive({ text: '', net: null })
+  const result = reactive({ text: '', net: null, big: false })
   let alive = true
 
   onBeforeUnmount(() => {
@@ -46,14 +46,16 @@ export function useRound(game) {
     return true
   }
 
-  function say(text, net = null) {
+  // big: a win of at least four stakes, worth a small celebration
+  function say(text, net = null, big = false) {
+    result.big = big
     result.text = text
     result.net = net
   }
 
   function settle(returned, text = '') {
     const net = wallet.settle(game, returned)
-    say(text, net)
+    say(text, net, net > 0 && net >= (returned - net) * 4)
     if (net > 0) sound('win')
     else if (net < 0) sound('lose')
     return net

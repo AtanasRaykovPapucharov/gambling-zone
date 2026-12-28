@@ -6,6 +6,7 @@
 
     <div class="corner">
       <q-btn-toggle v-model="settings.locale" flat dense no-caps toggle-color="primary" :aria-label="$t('nav.language')" :options="LANGS" />
+      <q-btn flat round icon="palette" :aria-label="$t('story.look.open')" @click="lookOpen = !lookOpen"><q-tooltip>{{ $t('story.look.open') }}</q-tooltip></q-btn>
       <q-btn flat round icon="tune" :aria-label="$t('story.menu.settings')"><q-menu anchor="bottom right" self="top right"><StorySettings /></q-menu></q-btn>
     </div>
 
@@ -39,6 +40,7 @@ import { CLUES } from '@/story/graph.js'
 import { loadBook } from '@/story/load.js'
 import { useStoryStore } from '@/stores/story.js'
 import { useSettingsStore } from '@/stores/settings.js'
+import { lookOpen } from '@/composables/useLook.js'
 import { useAmbient } from '@/composables/useScene.js'
 
 const LANGS = [{ label: 'БГ', value: 'bg' }, { label: 'EN', value: 'en-US' }]

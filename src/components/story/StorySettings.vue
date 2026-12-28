@@ -15,11 +15,13 @@
       <q-item-section>{{ $t('story.set.language') }}</q-item-section>
       <q-item-section side><q-btn-toggle v-model="settings.locale" flat dense no-caps color="white" toggle-color="primary" :options="[{ label: 'БГ', value: 'bg' }, { label: 'EN', value: 'en-US' }]" /></q-item-section>
     </q-item>
+    <q-item v-close-popup clickable @click="lookOpen = true"><q-item-section>{{ $t('story.look.open') }}</q-item-section><q-item-section side><q-icon name="palette" color="primary" /></q-item-section></q-item>
   </q-list>
 </template>
 
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { lookOpen } from '@/composables/useLook.js'
 import { useSettingsStore } from '@/stores/settings.js'
 
 defineProps({ reading: Boolean })

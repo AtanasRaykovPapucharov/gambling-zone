@@ -33,7 +33,7 @@ button {
   cursor: pointer;
   transition: transform 0.12s;
   &:hover:not(:disabled) { transform: translateY(-3px); }
-  &.on { box-shadow: 0 0 0 2px var(--amber), 0 0 18px rgba(255, 182, 92, 0.5); }
+  &.on { box-shadow: 0 0 0 2px var(--amber), 0 0 18px rgba(var(--accent), 0.5); }
 }
 @media (max-width: 420px) { button { --chip: 42px; padding: 2px; } }
 </style>

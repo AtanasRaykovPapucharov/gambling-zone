@@ -16,6 +16,6 @@ const id = `print-${useId()}`
 <style lang="scss" scoped>
 .print { width: min(100%, 420px); display: block; margin: 0 auto; overflow: visible; }
 text { font-family: var(--display); fill: rgb(var(--glow)); }
-.main { font-size: 32px; font-weight: 800; fill: #ffd9a6; }
+.main { font-size: 32px; font-weight: 800; fill: var(--warm); }
 .sub { font-size: 21px; font-weight: 600; fill-opacity: 0.85; }
 </style>

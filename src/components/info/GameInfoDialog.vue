@@ -73,7 +73,7 @@ watch(() => props.game, () => { tab.value = 'how' })
 <style lang="scss" scoped>
 .book { width: 860px; max-width: 94vw; max-height: 90vh; display: flex; flex-direction: column; background: var(--panel); border-radius: 8px; overflow: hidden; }
 .q-dialog__inner--maximized .book { max-width: 100vw; max-height: 100%; }
-.head { display: flex; align-items: center; gap: 18px; padding: 0 14px 0 0; background: linear-gradient(90deg, #020507, var(--felt)); flex: none; > div { flex: 1; } p { margin: 4px 0 0; color: #ffd9a6; } }
+.head { display: flex; align-items: center; gap: 18px; padding: 0 14px 0 0; background: linear-gradient(90deg, #020507, var(--felt)); flex: none; > div { flex: 1; } p { margin: 4px 0 0; color: var(--warm); } }
 .pic { width: 148px; height: 100px; flex: none; mask-image: linear-gradient(90deg, #000 60%, transparent); }
 h2 { font-size: 38px; margin: 0; }
 .tabs { :deep(.q-tab__label) { font-size: 16px; font-weight: 650; } border-bottom: 1px solid var(--line); flex: none; }

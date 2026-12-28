@@ -35,6 +35,8 @@
 
         <q-btn-toggle v-if="$q.screen.gt.xs" v-model="settings.locale" flat dense no-caps toggle-color="primary" :aria-label="$t('nav.language')" :options="LANGS" />
 
+        <q-btn v-if="$q.screen.gt.xs" flat round icon="palette" :aria-label="$t('story.look.open')" @click="lookOpen = !lookOpen"><q-tooltip>{{ $t('story.look.open') }}</q-tooltip></q-btn>
+
         <q-btn flat round icon="tune" :aria-label="$t('nav.settings')">
           <q-menu anchor="bottom right" self="top right">
             <q-list class="settings">
@@ -54,6 +56,7 @@
                 <q-item-section side><q-toggle v-model="settings.fast" color="primary" :aria-label="$t('nav.fast')" /></q-item-section>
               </q-item>
               <q-item v-if="$q.platform.is.desktop"><q-item-section><q-item-label caption>{{ $t('nav.space') }}</q-item-label></q-item-section></q-item>
+              <q-item v-close-popup clickable @click="lookOpen = true"><q-item-section>{{ $t('story.look.open') }}</q-item-section><q-item-section side><q-icon name="palette" color="primary" /></q-item-section></q-item>
               <q-separator dark />
               <q-item v-if="story.run && $q.screen.lt.md" v-close-popup clickable :to="{ name: 'story' }"><q-item-section>{{ $t('nav.story') }}</q-item-section></q-item>
               <q-item v-if="$q.screen.lt.md" v-close-popup clickable :to="{ name: 'lobby' }"><q-item-section>{{ $t('nav.casino') }}</q-item-section></q-item>
@@ -72,6 +75,7 @@
     </q-page-container>
 
     <GameInfoDialog v-if="game" v-model="rules" :game="game.id" />
+    <QuickStart v-if="game" :key="game.id" :game="game.id" @rules="showRules" />
   </q-layout>
 </template>
 
@@ -80,11 +84,13 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppMark from '@/components/ui/AppMark.vue'
 import CountUp from '@/components/ui/CountUp.vue'
+import QuickStart from '@/components/game/QuickStart.vue'
 import GameInfoDialog from '@/components/info/GameInfoDialog.vue'
 import { GAMES } from '@/data/games.js'
 import { START_CREDITS, TOP_UP_BELOW, useWalletStore } from '@/stores/wallet.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useStoryStore } from '@/stores/story.js'
+import { lookOpen } from '@/composables/useLook.js'
 import { useFormat } from '@/composables/useFormat.js'
 
 const LANGS = [{ label: 'БГ', value: 'bg' }, { label: 'EN', value: 'en-US' }]

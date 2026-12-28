@@ -56,7 +56,7 @@ async function take(i) {
 
 <style lang="scss" scoped>
 .last { text-align: center; p { font-size: 18px; font-weight: 650; min-height: 26px; margin: 0 0 14px; } }
-.two { --card: clamp(110px, 34vw, 176px); display: flex; justify-content: center; gap: clamp(20px, 6vw, 60px); }
+.two { --card: clamp(100px, 37cqw, 176px); display: flex; justify-content: center; gap: clamp(16px, 6cqw, 60px); }
 button { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; display: block; transition: transform 0.35s; border-radius: 12px; &:hover:not(:disabled) { transform: translateY(-10px); } }
 .side span { display: block; margin-top: 12px; min-height: 24px; font-weight: 600; }
 .mine button { transform: translateY(-8px); } .mine span { color: var(--amber); }

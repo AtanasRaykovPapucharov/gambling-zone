@@ -124,7 +124,7 @@ async function after() {
 .hands { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
 .spot-hand { padding: 6px 10px 10px; border-radius: 6px; border: 2px solid transparent; }
 .spot-hand.active { border-color: var(--amber); }
-.win, .blackjack { background: rgba(255, 182, 92, 0.22); border-color: var(--amber) !important; }
+.win, .blackjack { background: rgba(var(--accent), 0.22); border-color: var(--amber) !important; }
 .ask { align-self: center; font-size: 18px; grid-column: 1 / -1; text-align: center; }
 .stake { margin-top: 8px; min-height: 30px; display: flex; justify-content: center; align-items: center; gap: 8px; font-weight: 700; }
 </style>

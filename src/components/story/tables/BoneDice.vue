@@ -44,6 +44,6 @@ async function roll(k) {
 </script>
 
 <style lang="scss" scoped>
-.dice { --die: clamp(84px, 24vw, 128px); display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.dice { --die: clamp(72px, 29cqw, 128px); display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
 .calls { display: flex; gap: 12px; justify-content: center; .q-btn { flex: 1; max-width: 220px; min-height: 64px; } b, small { display: block; line-height: 1.2; } b { font-size: 20px; } small { font-size: 15px; font-weight: 500; } }
 </style>

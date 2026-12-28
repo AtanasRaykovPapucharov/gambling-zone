@@ -16,6 +16,13 @@
           <p v-if="!story.run.clues.length" class="muted">{{ $t('story.journal.none') }}</p>
           <dl><template v-for="c in [...story.run.clues].reverse()" :key="c"><dt>{{ $t(`story.clue.${c}.t`) }}</dt><dd>{{ $t(`story.clue.${c}.d`) }}</dd></template></dl>
         </section>
+        <section v-if="night.length">
+          <h3 class="big display">{{ $t('story.journal.path') }}</h3>
+          <div v-for="g in night" :key="g.ch" class="leg">
+            <h4>{{ $t(`story.chapter.${g.ch}`) }}</h4>
+            <ol><li v-for="(s, i) in g.steps" :key="i" :class="{ bold: s.odds !== null && s.odds < 25, game: s.odds === null }"><time>{{ s.time }}</time><span>{{ s.text }}</span><b v-if="s.odds !== null && story.run.flags.reveal" class="display">{{ s.odds }}%</b></li></ol>
+          </div>
+        </section>
         <section>
           <h3 class="big display">{{ $t('story.journal.chapters') }}</h3>
           <ul>
@@ -40,14 +47,25 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import StorySettings from './StorySettings.vue'
+import { CHAPTERS, NODES } from '@/story/graph.js'
 import { useStoryStore } from '@/stores/story.js'
 
+const props = defineProps({ say: { type: Function, required: true } }) // (node, choice) -> the words of a choice
 const open = defineModel({ type: Boolean })
 const story = useStoryStore()
 const { t } = useI18n()
 const ask = ref('')
 const partner = computed(() => t(`story.names.${story.run.hero === 'm' ? 'f' : 'm'}`))
 watch(open, () => { ask.value = '' })
+
+// The night so far, chapter by chapter: what was chosen, and how the games ended.
+const night = computed(() => (!open.value ? [] : CHAPTERS.map((ch) => ({
+  ch,
+  steps: story.run.path.filter((p) => NODES[p.node].ch === ch).map((p) => ({
+    odds: p.odds, time: NODES[p.node].time,
+    text: p.odds !== null ? props.say(p.node, p.choice) : `${t(`story.trial.name.${NODES[p.node].game.type}`)}: ${t(`story.journal.res.${p.choice}`)}`,
+  })),
+})).filter((g) => g.steps.length)))
 
 function back(ch) {
   open.value = false
@@ -68,5 +86,6 @@ h3 { font-size: 17px; font-weight: 650; line-height: 1.3; margin: 0 0 6px; displ
 .mint { b { color: var(--mint); } .track i { background: var(--mint); } }
 dl { margin: 0; } dt { font-weight: 700; font-size: 17px; line-height: 1.3; } dd { margin: 2px 0 14px; font-family: var(--prose); font-size: 16px; line-height: 1.5; color: #cfdadd; }
 ul { list-style: none; margin: 0; padding: 0; li { display: flex; align-items: center; gap: 6px; min-height: 48px; border-top: 1px solid var(--line); span { flex: 1; font-size: 17px; font-weight: 600; } .q-btn { padding: 4px 10px; } } }
+.leg { margin-bottom: 14px; h4 { margin: 0 0 4px; font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--amber); } ol { list-style: none; margin: 0; padding: 0; } li { display: flex; gap: 12px; padding: 5px 0 5px 12px; border-left: 2px solid var(--line); line-height: 1.38; } time { color: var(--soft); font-size: 14.5px; flex: none; width: 38px; padding-top: 1px; } span { flex: 1; } b { color: var(--soft); font-size: 18px; } .bold { border-color: var(--mint); b { color: var(--mint); } } .game { font-style: italic; } }
 .flush { margin: 0 -14px; }
 </style>

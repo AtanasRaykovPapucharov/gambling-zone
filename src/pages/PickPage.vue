@@ -70,7 +70,7 @@ p { margin: 0; color: var(--soft); font-size: 17px; line-height: 1.35; }
 strong { display: block; font-size: clamp(36px, 4.6vw, 64px); }
 .age { display: block; color: var(--amber); font-weight: 600; margin: 4px 0 8px; }
 .text { display: block; font-family: var(--prose); font-size: 17px; line-height: 1.5; max-width: 46ch; }
-.play { display: inline-block; margin-top: 16px; padding: 11px 20px; border-radius: 6px; font-weight: 700; font-size: 17px; background: rgba(255, 182, 92, 0.16); color: var(--amber); transition: background 0.2s, color 0.2s; }
+.play { display: inline-block; margin-top: 16px; padding: 11px 20px; border-radius: 6px; font-weight: 700; font-size: 17px; background: rgba(var(--accent), 0.16); color: var(--amber); transition: background 0.2s, color 0.2s; }
 @media (max-width: 699px) {
   header { padding: 10px 8px; gap: 4px; }
   p { font-size: 15px; }

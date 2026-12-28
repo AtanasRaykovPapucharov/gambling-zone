@@ -3,6 +3,8 @@
 @import '@fontsource-variable/literata/wght.css';
 @import '@fontsource-variable/literata/wght-italic.css';
 
+@import './looks.scss';
+
 :root {
   --night: #060d13;
   --panel: #0c1922;
@@ -10,13 +12,14 @@
   --line: rgba(190, 225, 232, 0.17);
   --text: #e9eef0;
   --soft: #aebfc6;
-  --amber: #ffb65c;
   --mint: #9ff5e4;
   --red: #ff5a4d;
   --paper: #f4f1ea;
   --display: 'Sofia Sans Extra Condensed Variable', 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
   --prose: 'Literata Variable', Literata, Georgia, serif;
 }
+
+html { background: #04090d; }
 
 body {
   background: var(--night);
@@ -49,7 +52,7 @@ body {
 /* Controls under the table */
 .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; }
 .go.q-btn { min-width: 156px; min-height: 52px; font-size: 19px; font-weight: 750; }
-.go.q-btn:not([disabled]) { box-shadow: 0 0 26px rgba(255, 182, 92, 0.28); }
+.go.q-btn:not([disabled]) { box-shadow: 0 0 26px rgba(var(--accent), 0.28); }
 .choices { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
   .q-btn { min-height: 52px; min-width: 116px; font-size: 18px; }
   .tip { min-width: 0; font-size: 16px; }
@@ -72,7 +75,7 @@ body {
   transition: background 0.15s, box-shadow 0.15s;
 }
 .spot:hover:not(:disabled) { background: rgba(var(--glow), 0.14); box-shadow: inset 0 0 18px rgba(var(--glow), 0.2); }
-.spot.win { background: var(--amber); color: #160d02; box-shadow: 0 0 26px rgba(255, 182, 92, 0.45); }
+.spot.win { background: var(--amber); color: #160d02; box-shadow: 0 0 26px rgba(var(--accent), 0.45); }
 
 /* Quasar fades everything that is disabled. A layout locked while the wheel spins should
    stay readable, so only spots that are really closed are faded. */

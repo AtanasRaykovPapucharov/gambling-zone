@@ -30,10 +30,10 @@ const odds = computed(() => story.run.path.map((p) => p.odds).filter((n) => n !=
 
 <style lang="scss" scoped>
 .end { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 20px; }
-.line { font-family: var(--prose); font-style: italic; font-size: 21px; line-height: 1.45; color: #ffd9a6; margin: 0 0 18px; }
+.line { font-family: var(--prose); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--type-em); margin: 0 0 18px; }
 dl { display: flex; flex-wrap: wrap; gap: 8px 34px; margin: 0 0 14px; dt { color: var(--soft); } dd { margin: 0; font-size: 38px; } }
 .rare { font-size: 17px; line-height: 1.45; margin: 0 0 6px; }
-.of { color: var(--mint); font-size: 17px; margin: 0 0 18px; }
+.of { color: var(--type-note); font-size: 17px; margin: 0 0 18px; }
 .acts { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 599px) { .acts .q-btn { flex: 1 1 100%; } dl { gap: 8px 26px; } }
 </style>

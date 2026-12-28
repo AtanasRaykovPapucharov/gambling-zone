@@ -12,6 +12,8 @@ export default {
   },
   notFound: { title: 'This page does not exist', back: 'Back to the games' },
   lobby: {
+    count: '{n} games', newHere: 'First time here?', first: { roulette: 'The easiest to follow: pick a colour and watch the ball', blackjack: 'You lose the least if you follow the advice', mines: 'The quickest: open tiles and stop when you like' },
+    quick: { how: 'In short', play: 'Play', more: 'All rules and strategy' },
     title: 'The Balkan Casino',
     lead: 'Free play with credits that are not money. 16 games with their real rules and odds, and next to each the share that stays with the house.',
     play: 'Play {game}', edge: 'House keeps {n}', noHouse: 'You play against other players',

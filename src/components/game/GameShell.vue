@@ -5,6 +5,7 @@
     <div class="note"><span v-if="hint && !result?.text && result?.net == null" class="hint">{{ hint }}</span></div>
 
     <div class="dock">
+      <WinBurst v-if="result?.big" :key="result.net" />
       <div class="result" role="status">
         <div v-if="result?.text || result?.net != null" :key="`${result.text}${result.net}`" class="ticket" :class="{ won: result.net > 0 }">
           <span v-if="result.text">{{ result.text }}</span>
@@ -18,6 +19,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import WinBurst from '@/components/ui/WinBurst.vue'
 import { GAMES } from '@/data/games.js'
 import { useFormat } from '@/composables/useFormat.js'
 
@@ -97,7 +99,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   animation: show 0.22s ease-out;
   b { font-family: var(--display); font-weight: 800; font-size: 27px; line-height: 1.15; }
 }
-.won { background: var(--amber); color: #160d02; box-shadow: 0 0 44px rgba(255, 182, 92, 0.5); animation: win 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); b { font-size: 34px; } }
+.won { background: var(--amber); color: #160d02; box-shadow: 0 0 44px rgba(var(--accent), 0.5); animation: win 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); b { font-size: 34px; } }
 .rail { background: linear-gradient(180deg, #14212a, #070d12 60%); padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(217, 162, 90, 0.6); box-shadow: 0 -14px 30px rgba(0, 0, 0, 0.45); }
 @keyframes show { from { opacity: 0; transform: translateY(8px); } }
 @keyframes win { from { transform: scale(0.7); } }

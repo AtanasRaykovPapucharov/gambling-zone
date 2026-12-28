@@ -1,6 +1,6 @@
 <template>
   <div
-    class="playing-card" :class="{ red: card && isRed(card), dim, lit }" role="img"
+    class="playing-card" :class="[card ? `s${card.s}` : '', { red: card && isRed(card), dim, lit }]" role="img"
     :aria-label="faceUp ? `${rankLabel(card.r)} ${$t(`suits.${card.s}`)}` : $t('table.hiddenCard')"
   >
     <div class="turn" :class="{ down: !faceUp }">
@@ -76,9 +76,9 @@ const pips = computed(() => PIPS[props.card.r] ?? [])
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 1px 1px rgba(0, 0, 0, 0.45), 0 7px 13px -2px rgba(0, 0, 0, 0.5);
   backface-visibility: hidden;
 }
-.back { transform: rotateY(180deg); background: #0c242a url('@/assets/card-back.svg') center / cover; box-shadow: inset 0 0 0 1px rgba(255, 215, 154, 0.35), 0 7px 13px -2px rgba(0, 0, 0, 0.5); }
+.back { transform: rotateY(180deg); background: #0c242a var(--card-back) center / cover; box-shadow: inset 0 0 0 1px rgba(255, 215, 154, 0.35), 0 7px 13px -2px rgba(0, 0, 0, 0.5); }
 .dim { opacity: 0.45; }
-.lit .face { box-shadow: 0 0 0 3px var(--amber), 0 0 24px rgba(255, 182, 92, 0.55); }
+.lit .face { box-shadow: 0 0 0 3px var(--amber), 0 0 24px rgba(var(--accent), 0.55); }
 .corner {
   position: absolute;
   top: 4%;
@@ -110,6 +110,9 @@ small, .big, i { font-family: Arial, 'Segoe UI Symbol', 'Noto Sans Symbols2', sa
     small { position: absolute; right: 9%; top: 7%; font-size: 0.42em; line-height: 1; }
   }
 }
+:global(:root[data-face='large'] .playing-card .art), :global(:root[data-face='large'] .playing-card .court), :global(:root[data-face='large'] .playing-card .corner.end) { display: none !important; }
+:global(:root[data-face='large'] .playing-card .big) { display: block !important; }
+:global(:root[data-face='large'] .playing-card .corner) { font-size: calc(var(--w) * 0.42) !important; top: 4% !important; left: 6% !important; }
 @keyframes deal {
   from { transform: translate(70px, -110px) rotate(12deg); opacity: 0; }
 }

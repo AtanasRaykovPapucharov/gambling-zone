@@ -63,7 +63,7 @@ async function step(i) {
 <style lang="scss" scoped>
 .hallway { perspective: 900px; overflow-x: clip; text-align: center; }
 .floor { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; width: min(88%, 480px); margin: -14px auto 0; transform: rotateX(34deg); transform-style: preserve-3d; padding: 12px; background: linear-gradient(0deg, rgba(159, 245, 228, 0.13), rgba(159, 245, 228, 0.02)); }
-button { appearance: none; aspect-ratio: 1; border: 1px solid rgba(159, 245, 228, 0.24); border-radius: 4px; cursor: pointer; padding: 0; color: var(--mint); font-family: var(--display); font-weight: 800; font-size: clamp(28px, 8vw, 40px); background: linear-gradient(160deg, #1b2b33, #0a1318 60%); box-shadow: 0 7px 0 #04080a, inset 0 1px 0 rgba(255, 255, 255, 0.12); transition: transform 0.18s, background 0.3s, box-shadow 0.18s;
+button { appearance: none; aspect-ratio: 1; border: 1px solid rgba(159, 245, 228, 0.24); border-radius: 4px; cursor: pointer; padding: 0; color: var(--mint); font-family: var(--display); font-weight: 800; font-size: clamp(26px, 8cqw, 40px); background: linear-gradient(160deg, #1b2b33, #0a1318 60%); box-shadow: 0 7px 0 #04080a, inset 0 1px 0 rgba(255, 255, 255, 0.12); transition: transform 0.18s, background 0.3s, box-shadow 0.18s;
   &:hover:not(:disabled) { border-color: var(--amber); background: linear-gradient(160deg, #2a3f49, #101d24 60%); }
   &.safe { background: radial-gradient(circle, rgba(159, 245, 228, 0.3), rgba(159, 245, 228, 0.09)); border-color: rgba(159, 245, 228, 0.65); transform: translateY(5px); box-shadow: 0 2px 0 #04080a, 0 0 18px rgba(159, 245, 228, 0.25); }
   &.alarm { background: radial-gradient(circle, rgba(255, 90, 77, 0.55), rgba(255, 90, 77, 0.12)); border-color: var(--red); }

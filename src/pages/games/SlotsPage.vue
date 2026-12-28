@@ -129,7 +129,7 @@ async function go() {
 .auto { min-height: 52px; min-width: 148px; }
 .machine { max-width: min(860px, 86vh); width: 100%; margin: 0 auto; }
 .free { width: 74%; margin: 0 auto; border-radius: 10px 10px 0 0; text-align: center; padding: 7px; background: rgba(2, 8, 11, 0.55); &.on { background: var(--amber); color: #160d02; font-weight: 700; } }
-.window { border: 9px solid; border-color: #ffd9a6 #a8672b #7a4518 #d8954a; border-radius: 14px; box-shadow: 0 26px 50px -8px rgba(0, 0, 0, 0.8), 0 0 60px rgba(150, 163, 255, 0.16), inset 0 0 0 3px #05080b; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: #020406; padding: 8px; }
+.window { border: 9px solid; border-color: var(--warm) #a8672b #7a4518 #d8954a; border-radius: 14px; box-shadow: 0 26px 50px -8px rgba(0, 0, 0, 0.8), 0 0 60px rgba(150, 163, 255, 0.16), inset 0 0 0 3px #05080b; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: #020406; padding: 8px; }
 .reel { position: relative; overflow: hidden; background: #171b33; aspect-ratio: 1 / 3; border-radius: 4px;
   /* the reel is a drum: it falls into shadow above and below */
   &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 4, 0.82), transparent 24%, rgba(255, 255, 255, 0.05) 48%, transparent 74%, rgba(0, 0, 4, 0.86)); pointer-events: none; }

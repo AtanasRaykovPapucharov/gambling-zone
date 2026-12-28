@@ -93,3 +93,22 @@ describe('the story', () => {
     expect(Object.keys(run.saves)).toEqual(['gate'])
   })
 })
+
+describe('details that must stay true', () => {
+  it('loses the notebook only when there was one', () => {
+    const at = (flags) => ({ ...newRun('m'), node: 'tram_roof', flags })
+    expect(choose(at({ notebook: true }), 'catch').flags).toMatchObject({ lostBook: true, caught: true })
+    expect(choose(at({ notebook: true }), 'catch').flags.notebook).toBeUndefined()
+    expect(choose(at({}), 'catch').flags.lostBook).toBeUndefined()
+  })
+
+  it('has a name for every appearance option in both languages', async () => {
+    const { LOOK, PRESETS, DEFAULT_LOOK } = await import('@/data/looks.js')
+    for (const lang of ['bg', 'en-US']) {
+      const { look } = (await import(`../src/i18n/${lang}/story.js`)).default
+      for (const [k, options] of Object.entries(LOOK)) for (const v of options) expect(look[k][v], `${lang} ${k}.${v}`).toBeTruthy()
+      for (const id of Object.keys(PRESETS)) expect(look.preset[id]).toBeTruthy()
+    }
+    for (const p of [DEFAULT_LOOK, ...Object.values(PRESETS)]) for (const [k, v] of Object.entries(p)) expect(LOOK[k]).toContain(v)
+  })
+})

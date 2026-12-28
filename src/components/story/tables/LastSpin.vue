@@ -64,5 +64,5 @@ async function go() {
 .on { outline: 2px solid var(--amber); outline-offset: -2px; }
 .tok { position: absolute; right: 5px; top: 50%; width: 40px; transform: translateY(-50%); filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)); animation: land 0.25s ease-in; }
 @keyframes land { from { transform: translateY(-120%) scale(1.5); opacity: 0; } }
-@media (max-width: 599px) { .spin { grid-template-columns: minmax(0, 1fr); gap: 16px; } .w { max-width: 320px; } .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 480px) { .spin { grid-template-columns: minmax(0, 1fr); gap: 16px; } .w { max-width: 320px; } .spots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

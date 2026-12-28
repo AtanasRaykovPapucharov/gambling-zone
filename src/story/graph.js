@@ -167,7 +167,7 @@ export const NODES = {
   end_price: { ch: 'zero', img: 'hall', time: '00:04', ending: 'price' },
   end_house: { ch: 'zero', img: 'garden', time: '05:30', ending: 'house' },
   end_fire: { ch: 'zero', img: 'city', time: '04:10', ending: 'fire' },
-  end_law: { ch: 'zero', img: 'core', time: '06:20', ending: 'law' },
+  end_law: { ch: 'zero', img: 'core', time: '09:10', ending: 'law' },
   end_zero: { ch: 'zero', img: 'core', time: '07:55', ending: 'zero' },
   end_line: { ch: 'zero', img: 'street', time: '07:31', ending: 'line' },
   end_oblivion: { ch: 'zero', img: 'dawn', time: '07:55', ending: 'oblivion' },

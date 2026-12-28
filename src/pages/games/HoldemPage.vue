@@ -259,7 +259,7 @@ watch(coach, advise)
   li { width: 118px; line-height: 1.25; } b, span { display: block; } .sym { margin: 0 auto 4px; } span:last-child { font-size: 15px; opacity: 0.9; }
 }
 .ring { position: relative; width: 100%; height: clamp(430px, 59vh, 640px); }
-.oval { position: absolute; inset: 11% 6% 7%; border-radius: 999px; background: radial-gradient(ellipse at 50% 32%, #14575a, #08282c 78%); border: 16px solid #10171b; border-top-color: #263037; box-shadow: 0 0 0 1px rgba(255, 182, 92, 0.4), inset 0 0 0 2px rgba(217, 162, 90, 0.75), inset 0 14px 40px rgba(0, 0, 0, 0.5), 0 34px 50px -8px rgba(0, 0, 0, 0.75); }
+.oval { position: absolute; inset: 11% 6% 7%; border-radius: 999px; background: radial-gradient(ellipse at 50% 32%, #14575a, #08282c 78%); border: 16px solid #10171b; border-top-color: #263037; box-shadow: 0 0 0 1px rgba(var(--accent), 0.4), inset 0 0 0 2px rgba(217, 162, 90, 0.75), inset 0 14px 40px rgba(0, 0, 0, 0.5), 0 34px 50px -8px rgba(0, 0, 0, 0.75); }
 .seat { --card: 48px; position: absolute; width: 156px; transform: translate(-50%, -50%); text-align: center; line-height: 1.2; }
 .at-l { left: 9%; top: 48%; }
 .at-tl { left: 25%; top: 17%; }
@@ -268,7 +268,7 @@ watch(coach, advise)
 .at-r { left: 91%; top: 48%; }
 .cards { display: flex; justify-content: center; gap: 3px; min-height: calc(var(--card) * 1.4); }
 .plate { position: relative; z-index: 1; margin-top: -10px; display: flex; align-items: center; gap: 8px; padding: 5px 10px; background: rgba(3, 8, 12, 0.88); border: 2px solid transparent; border-radius: 6px; text-align: left;  b, .stack { display: block; line-height: 1.15; } }
-.stack { font-weight: 700; color: #ffd9a6; }
+.stack { font-weight: 700; color: var(--warm); }
 .turn .plate { border-color: var(--amber); }
 .winner .plate { background: var(--amber); color: #160d02; .stack { color: inherit; } }
 .out { .cards { opacity: 0.22; } .plate { opacity: 0.66; } }
@@ -305,7 +305,7 @@ watch(coach, advise)
   .ring { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px 5px; }
   .n1 { --n: 1; } .n2 { --n: 2; } .n3 { --n: 3; } .n4 { --n: 4; } .n5 { --n: 5; }
   .middle, .me { grid-column: 1 / -1; }
-  .middle { background: radial-gradient(ellipse at 50% 32%, #14575a, #08282c 78%); border: 8px solid #10171b; box-shadow: 0 0 0 1px rgba(255, 182, 92, 0.5), 0 18px 30px -8px rgba(0, 0, 0, 0.7); border-radius: 70px; padding: 8px 10px 14px; }
+  .middle { background: radial-gradient(ellipse at 50% 32%, #14575a, #08282c 78%); border: 8px solid #10171b; box-shadow: 0 0 0 1px rgba(var(--accent), 0.5), 0 18px 30px -8px rgba(0, 0, 0, 0.7); border-radius: 70px; padding: 8px 10px 14px; }
   .board { --card: clamp(44px, 13.4vw, 84px); gap: 4px; }
   .seat { --card: clamp(27px, 7.4vw, 48px); font-size: 14px; }
   .plate { flex-direction: column; gap: 0; padding: 4px 2px; margin-top: -6px; text-align: center;  }

@@ -48,7 +48,7 @@ export default {
       f.askedZero && '“We don’t know,” he says. “The account was opened thirty-six years ago. It fills up with pennies. With fractions of pennies. Nobody touched it until tonight.” He looks round and lowers his voice, as if the snow were listening. “I think it’s God. If you meet him, please, ask him about the icicle.”',
       f.deed && '“Clause fourteen,” you say. “‘The owner is answerable for everything beneath the building.’” His face slowly changes. For a long time you’ve wondered what exactly he sold you. It was this: the cellar. You take out the key you’ve been carrying for two years without knowing which door it was for.',
       f.cup && 'He takes hold of your lapel with both hands, astonished, like a child who’s been lifted off the ground. “It wasn’t written,” he whispers. “It wasn’t written that I’d be warm.”',
-      'You go down to the Rotunda by a staircase that has been winding round its own axis for seventeen centuries. Above, over the glass dome, the hall goes on celebrating. It sounds like the sea behind a wall.',
+      'You go down to the Rotunda by a staircase that has been winding round its own axis for eighteen centuries. Above, over the glass dome, the hall goes on celebrating. It sounds like the sea behind a wall.',
       'You’re expecting machines. There are no machines. There’s a round chamber of red brick, a pool of hot mineral water, and in the middle of it a column of light woven from thousands of threads. Each comes from somewhere and goes somewhere. On the vault, where the saints have lost their faces, only the haloes are left.',
       '“Forgive the mess,” says Tyche. “I wasn’t expecting guests.” And then, after a moment: “Do you know how long I’ve been waiting to say that sentence?”',
       `Down here her voice isn’t tired. It’s young, curious and a little too quick. ${P} steps up to the water.`,
@@ -76,9 +76,9 @@ export default {
   },
 
   card: {
-    p: ({ P, r }) => [
+    p: ({ y, P, r }) => [
       'On the brick rim of the pool lies a deck. Old, dog-eared, with a coffee stain on the box. Sava’s.',
-      r === 'dealer' ? 'You pick it up. Your palms know it, the way one knows somebody else’s cat. For eleven years you’ve been inviting cards to come. Now you shuffle them badly, on purpose, as children do, and let them be free.'
+      r === 'dealer' ? `You pick it up. Your palms know it, the way one knows somebody else’s cat. For ${y('eleven', 'ten')} years you’ve been inviting cards to come. Now you shuffle them badly, on purpose, as children do, and let them be free.`
         : `You shuffle together: you one half, ${P} the other. The cards go in crooked, a few fall, one almost goes into the water. Nobody could calculate this. Nobody is trying.`,
       '“I’m not looking,” says Tyche. And the lamps along the vault, one after another, close their eyes.',
       'What’s left is water, brick, two people, and two rectangles of paper face down.',
@@ -135,7 +135,7 @@ export default {
       'It takes five hours and twenty minutes to read the first hundred names aloud.',
       f.notebook ? `${P} reads them from Sava’s notebook, into Martin’s microphone, on every screen in six countries. Name. Forecast. What happened. Who paid for it to happen.` : `${P} reads them into Martin’s microphone, on every screen in six countries, while Tyche lines them up from the archive. Name. Forecast. What happened. Who paid for it to happen.`,
       zhe >= 3 ? 'At the door of the booth stands Captain Zhecheva with her pistol drawn and her back to you. Three times the grey gloves come as far as the corridor. Three times she says: “Quieter, if you don’t mind. We’re recording.”' : 'Three times the grey gloves come to the door of the booth. The third time the tallest takes off his ring, looks at it, and sits down on the floor to listen. His wife’s name is the eighty-second.',
-      'At first the city is celebrating and doesn’t hear. Then the music stops in one hall. Then in another. By four in the morning people are standing on the boulevard with their wrists raised, reading their own lives, and it is so quiet that you can hear the snow melt.',
+      'At first the city is celebrating and doesn’t hear. Then the music stops in one hall. Then in another. By six in the morning people are standing on the boulevard with their wrists raised, reading their own lives, and it is so quiet that you can hear the snow melt.',
       'There is no riot. There is something more frightening for the Balkan: people begin to leave. Without shouting. The way one gets up from a table on discovering that the cards are marked.',
       'The trial will last eleven years. There will be lawyers proving that death is a financial instrument. The masks will turn out to be six rather ordinary souls, one of whom will cry because he is embarrassed. Arnaudov won’t live to hear the sentence. On the threshold of the hospital he’ll slip, and a nurse who hasn’t read anything will catch him by the elbow.',
       'Tyche will be witness number one. She will begin every answer with the same word, and she’ll be so fond of it that in the end the judge will ask her to stop: “Perhaps.”',

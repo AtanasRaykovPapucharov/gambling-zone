@@ -72,7 +72,7 @@ async function after() {
 </script>
 
 <style lang="scss" scoped>
-.three { --card: clamp(70px, min(20vw, 13vh), 116px); display: grid; gap: 10px; }
+.three { --card: clamp(70px, min(22cqw, 13vh), 116px); display: grid; gap: 10px; }
 .score { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; justify-content: center; span { color: var(--soft); } b { font-size: 26px; } }
 .note { min-height: 26px; text-align: center; font-weight: 650; font-size: 18px; }
 </style>

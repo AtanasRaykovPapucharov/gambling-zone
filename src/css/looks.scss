@@ -1,0 +1,47 @@
+/* ---- accent: what you do. --mint stays the colour of the machine. */
+@mixin accent($hex, $rgb) { --amber: #{$hex}; --accent: #{$rgb}; --q-primary: #{$hex}; }
+:root { @include accent(#ffb65c, '255, 182, 92'); --warm: #ffd9a6; }
+:root[data-theme='ruby'] { @include accent(#ff8a7f, '255, 138, 127'); --warm: #ffcfc8; }
+:root[data-theme='violet'] { @include accent(#c9adff, '201, 173, 255'); --warm: #e5d8ff; }
+:root[data-theme='azure'] { @include accent(#8cc0ff, '140, 192, 255'); --warm: #cfe4ff; }
+:root[data-theme='mint'] { @include accent(#8ff0cf, '143, 240, 207'); --warm: #cdf8ea; --mint: #ffc98f; }
+:root[data-theme='silver'] { @include accent(#dfe6ea, '223, 230, 234'); --warm: #ffffff; }
+
+/* ---- tables */
+@mixin cloth($felt, $deep, $glow) { --felt: #{$felt}; --felt-deep: #{$deep}; --glow: #{$glow}; }
+:root[data-table='emerald'] .shell { @include cloth(#0c4a33, #06271b, '120, 235, 180'); }
+:root[data-table='burgundy'] .shell { @include cloth(#4d1019, #27080c, '255, 126, 110'); }
+:root[data-table='navy'] .shell { @include cloth(#122a5c, #091632, '140, 176, 255'); }
+:root[data-table='graphite'] .shell { @include cloth(#2a3035, #14181b, '205, 218, 226'); }
+:root[data-table='sand'] .shell { @include cloth(#5a4527, #2d2212, '255, 214, 150'); }
+
+/* ---- cards */
+:root { --card-back: url('@/assets/backs/obol.svg'); }
+:root[data-back='vitosha'] { --card-back: url('@/assets/backs/vitosha.svg'); }
+:root[data-back='martenitsa'] { --card-back: url('@/assets/backs/martenitsa.svg'); }
+:root[data-back='tyche'] { --card-back: url('@/assets/backs/tyche.svg'); }
+:root[data-suits='four'] .playing-card.s2 { --ink: #1c5fc4; }
+:root[data-suits='four'] .playing-card.s3 { --ink: #127a43; }
+
+/* ---- the page of the story */
+:root { --page: 6, 13, 19; --type: #e9eef0; --type-soft: #aebfc6; --type-em: var(--warm); --type-act: var(--amber); --type-note: var(--mint); --type-line: rgba(190, 225, 232, 0.17); --face: var(--prose); --lead: 1.62; }
+:root[data-paper='sepia'] { --page: 36, 26, 18; --type: #f3e4c8; --type-soft: #cdb896; --type-line: rgba(243, 228, 200, 0.2); }
+:root[data-paper='paper'] { --page: 241, 235, 222; --type: #221b13; --type-soft: #5d5142; --type-em: #7a3b12; --type-act: #96350f; --type-note: #0b5f55; --type-line: rgba(34, 27, 19, 0.22); }
+:root[data-font='sans'] { --face: 'Sofia Sans Variable', sans-serif; }
+:root[data-leading='tight'] { --lead: 1.46; }
+:root[data-leading='airy'] { --lead: 1.85; }
+
+/* ---- film stock */
+:root[data-film='warm'] .scene { filter: sepia(0.32) saturate(1.18); }
+:root[data-film='cold'] .scene { filter: saturate(0.72) brightness(1.06); &::after { content: ''; position: absolute; inset: 0; background: #1f7dff; mix-blend-mode: soft-light; opacity: 0.62; } }
+:root[data-film='noir'] .scene { filter: grayscale(1) contrast(1.2) brightness(1.04); }
+
+/* ---- scrollbars: a brass runner in a dark groove */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #04090d; }
+::-webkit-scrollbar-thumb { background: linear-gradient(90deg, rgba(var(--accent), 0.85), rgba(var(--accent), 0.45)) padding-box; border: 3px solid transparent; border-radius: 8px; min-height: 48px; }
+::-webkit-scrollbar-thumb:horizontal { background-image: linear-gradient(180deg, rgba(var(--accent), 0.85), rgba(var(--accent), 0.45)); }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--amber); background-image: none; border-width: 2px; }
+::-webkit-scrollbar-corner { background: #04090d; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: rgba(var(--accent), 0.7) #04090d; } }
+@media (hover: none) { ::-webkit-scrollbar { width: 5px; height: 5px; } ::-webkit-scrollbar-thumb { border-width: 1px; } }

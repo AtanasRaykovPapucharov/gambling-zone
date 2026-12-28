@@ -12,6 +12,7 @@ export default [
     children: [
       { path: 'archive', name: 'archive', component: () => import('@/pages/ArchivePage.vue') },
       { path: 'casino', name: 'lobby', component: () => import('@/pages/LobbyPage.vue') },
+      { path: 'casino/story/:type(roulette|dice|blackjack|holdem|mines|fall|card)', name: 'trial', component: () => import('@/pages/TrialPage.vue') },
       { path: 'casino/stats', name: 'stats', component: () => import('@/pages/StatsPage.vue') },
       ...GAMES.map((g) => ({ path: `casino/${g.id}`, name: g.id, component: pages[`../pages/games/${g.page}.vue`] })),
     ],

@@ -62,7 +62,7 @@ export default {
       'The black mask lays the key on the crimson cloth. Small, brass, comically old-fashioned.',
       '“We haven’t played for real in a long time,” says a voice used to not being interrupted. “Just cards. Without her.” He glances upwards. “How did it go? Ah, yes. One had to *pretend*.”',
     ],
-    game: { title: 'The table of masks', lead: 'Texas Hold’em against two masks. Eight hands. Leave the table with more than you brought, or double your chips sooner.' },
+    game: { title: 'The table of masks', lead: 'Texas Hold’em against two masks. Eight hands. Leave the table with more than you started with, or double your chips sooner.' },
   },
 
   poker_after: {
@@ -205,8 +205,8 @@ export default {
   midnight: {
     p: ({ y, P, f, res, betrayed }) => [
       res === 'win' && 'Carpet. Your palms burn, your shoulder throbs, but there’s a floor under you and it’s staying where it is. Behind you the cabin goes past the opening like a train that doesn’t stop at your station, and for a long time afterwards you can hear it fall.',
-      res === 'lose' && 'The doors close on your trouser leg, then on air. The cabin hits the buffers at the eighth floor with such force that the mirrors turn to salt. You’re alive. You check several times. Something in your left side disagrees.',
-      'It’s a minute and a half to midnight, and the Upper Hall is above you. You climb the service stairs, step by step, one hand on the rail, while Martin’s voice pours from everywhere:',
+      res === 'lose' && 'The doors close on your trouser leg, then on air. The safety jaws bite at the twenty-eighth floor with such force that the mirrors turn to salt. You’re alive. You check several times. Something in your left side disagrees.',
+      'The Upper Hall is high above you. You climb the service stairs, floor after floor, out of breath, one hand on the rail. On the last landing there are seconds left to midnight, and Martin’s voice is pouring from everywhere:',
       f.martin ? '“…ten,” he says on every screen. “Nine.” And then, off script, quietly, as if to himself, four notes, whistled. The producers in six countries don’t understand what has happened.' : '“…ten. Nine. Eight.” Soft, slightly hoarse, with a smile at the end.',
       'The glow of the fireworks comes in through the slits and turns the stairwell into a drum of colours. In front of the door on the top floor stand the grey gloves. Twelve pairs. And the Broker with the smile.',
       f.deal && '“Right on time,” he says. “One hand. Nothing more. Just let it go.”',
