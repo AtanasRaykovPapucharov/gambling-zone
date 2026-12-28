@@ -1,0 +1,173 @@
+import info from './info.js'
+import story from './story.js'
+
+export default {
+  info,
+  story,
+  app: { name: 'Gambling Zone', title: 'Gambling Zone, a gamebook with a casino' },
+  nav: {
+    home: 'Main menu', story: 'Back to the story', casino: 'Casino', archive: 'Archive',
+    lobby: 'Back to the games', rules: 'Rules and strategy', settings: 'Settings', language: 'Language',
+    sound: 'Sound', fast: 'Fast play', fastNote: 'Shorter animations and pauses', space: 'The space bar presses the main button.', stats: 'My statistics',
+  },
+  notFound: { title: 'This page does not exist', back: 'Back to the games' },
+  lobby: {
+    title: 'The Balkan Casino',
+    lead: 'Free play with credits that are not money. 16 games with their real rules and odds, and next to each the share that stays with the house.',
+    play: 'Play {game}', edge: 'House keeps {n}', noHouse: 'You play against other players',
+    rulesFor: 'Rules and strategy for {game}',
+    view: 'Order of the games', byKind: 'By kind', byEdge: 'By house edge', edgeTitle: 'What the house keeps',
+    edgeLead: 'Out of every 1,000 credits wagered, on average and with best play. The games that cost least come first.', ofThousand: '{n} of 1,000',
+    notice: 'For people over 18. Credits are not money: they cannot be bought, withdrawn or exchanged.',
+    care: 'Winning here says nothing about playing with real money, where the maths always favours the house. If gambling is weighing on you, talk to someone close or to a professional.',
+  },
+  categories: { cards: 'Cards', table: 'Wheels and dice', machine: 'Machines', quick: 'Quick games' },
+  wallet: {
+    credits: 'credits', title: 'Your balance',
+    about: 'These are play credits with no cash value. Your balance is kept in this browser.',
+    topUp: 'Top up to {n}', topUpWhen: 'You can top up once you drop below {n}.',
+  },
+  bet: {
+    amount: 'Bet', half: '½', double: '2×', halfLong: 'Halve the bet', doubleLong: 'Double the bet', undo: 'Take back the last chip', clear: 'Clear', repeat: 'Same bet', onTable: 'On the table',
+    pickChip: 'Pick a chip', addChips: 'Add chips', notEnough: 'You do not have that many credits. Lower the bet.', placeFirst: 'Place a bet first.',
+  },
+  table: {
+    dealer: 'Dealer', you: 'You', deal: 'Deal', fold: 'Fold', advice: 'Suggest a move', hiddenCard: 'Face-down card',
+    roundOver: 'Round over', history: 'Recent results',
+  },
+  suits: ['of spades', 'of hearts', 'of diamonds', 'of clubs'],
+  outcome: { win: 'You win', lose: 'Dealer wins', push: 'A tie, your bet comes back', fold: 'Folded', noQualify: 'Dealer does not qualify' },
+  hands: {
+    highCard: 'High card', pair: 'Pair', jacks: 'Jacks or better', twoPair: 'Two pair', trips: 'Three of a kind', straight: 'Straight',
+    flush: 'Flush', fullHouse: 'Full house', quads: 'Four of a kind', straightFlush: 'Straight flush', royalFlush: 'Royal flush',
+  },
+  games: {
+    blackjack: { name: 'Blackjack', short: 'Get closer to 21 than the dealer' },
+    holdem: { name: 'Texas Hold’em', short: 'No-limit poker against up to five rivals' },
+    threecard: { name: 'Three Card Poker', short: 'Three cards, one decision' },
+    caribbean: { name: 'Caribbean Stud', short: 'Five cards against the dealer' },
+    baccarat: { name: 'Baccarat', short: 'Guess which hand lands closer to 9' },
+    war: { name: 'Casino War', short: 'The higher card wins' },
+    roulette: { name: 'Roulette', short: 'European, single zero' },
+    craps: { name: 'Craps', short: 'Two dice, bets on every roll' },
+    sicbo: { name: 'Sic Bo', short: 'Three dice, over 50 bets' },
+    bigsix: { name: 'Wheel of Fortune', short: '54 stops, seven symbols' },
+    slots: { name: 'Serdica Slot', short: '5 reels, 10 lines, free spins' },
+    videopoker: { name: 'Video Poker', short: 'Jacks or Better, 9/6 paytable' },
+    keno: { name: 'Keno', short: 'Pick up to 10 numbers out of 80' },
+    crash: { name: 'Rocket', short: 'Cash out before it falls' },
+    plinko: { name: 'Plinko', short: 'Drop a ball through the pegs' },
+    mines: { name: 'Minefield', short: 'Uncover crystals, avoid the mines' },
+  },
+  blackjack: {
+    hint: 'Place a bet and deal', print1: 'Blackjack pays 3 to 2', print2: 'Dealer stands on every 17', hand: 'Hand {n}', hit: 'Hit', stand: 'Stand', double: 'Double', split: 'Split',
+    insuranceAsk: 'Dealer shows an ace. Insurance for {n}?', insuranceYes: 'Take insurance', insuranceNo: 'No insurance',
+    insuranceWon: 'Insurance wins', insuranceLost: 'Insurance loses',
+    win: 'You win', lose: 'You lose', push: 'Push', bust: 'Bust', blackjack: 'Blackjack!',
+    adviceIs: 'With {you} against {dealer} the best move is: {move}',
+  },
+  threecard: {
+    hint: 'Place an ante. The Pair Plus bet is optional', print1: 'Dealer qualifies with a queen', print2: 'A straight beats a flush', ante: 'Ante', play: 'Play', pairPlus: 'Pair Plus', pairPlusOpt: 'Pair Plus (optional)',
+    anteBonus: 'Ante bonus', playFor: 'Play for {n}', advicePlay: 'Play: your hand is queen-6-4 or better.', adviceFold: 'Fold: your hand is below queen-6-4.',
+  },
+  caribbean: {
+    hint: 'Place an ante and deal', print1: 'Dealer qualifies with ace-king', print2: 'The raise is twice the ante', raise: 'Raise {n}', adviceRaise: 'Raise: this hand does better if you stay in.', adviceFold: 'Fold: raising here loses more than the ante.',
+  },
+  baccarat: {
+    hint: 'Pick a chip and bet on player, banker or tie', player: 'Player', banker: 'Banker', tie: 'Tie', playerPair: 'Player pair', bankerPair: 'Banker pair',
+    pay: { player: '1:1', banker: '1:1 less 5%', tie: '8:1', playerPair: '11:1', bankerPair: '11:1' },
+    mark: { player: 'P', banker: 'B', tie: 'T' },
+    won: { player: 'Player wins, {p} to {b}', banker: 'Banker wins, {b} to {p}', tie: 'Tie, {p} to {b}' },
+  },
+  war: {
+    hint: 'Place a bet and deal', print1: 'The higher card wins', print2: 'The tie bet pays 10 to 1', tieBet: 'Tie bet', tieAsk: 'The cards tie. Do you go to war?',
+    go: 'War for {n} more', surrender: 'Surrender, get {n} back', surrendered: 'You surrendered, half the bet comes back', won: 'You win the war', lost: 'Dealer wins the war',
+  },
+  roulette: {
+    hint: 'Pick a chip and tap the layout. The lines between numbers take bets too', aim: '{bet}: pays {pays} to 1', spin: 'Spin', red: 'red', black: 'black', green: 'zero',
+    short: { low: '1–18', even: 'Even', odd: 'Odd', high: '19–36' },
+    bets: {
+      straight: 'One number', split: 'Two numbers', street: 'Three numbers', trio: 'Three with zero', corner: 'Four numbers', firstFour: 'First four', sixLine: 'Six numbers',
+      dozen: 'Dozen', column: 'Column', red: 'Red', black: 'Black', even: 'Even', odd: 'Odd', low: 'Low 1–18', high: 'High 19–36',
+    },
+  },
+  craps: {
+    hintComeOut: 'Start with a Pass bet and roll', hintPoint: 'The point is {n}. You can add Odds now', pointIs: 'Point {n}', comeOut: 'Come-out roll',
+    line: 'Line bets', place: 'Place a number', off: '(off on the come-out roll)', oneRoll: 'One-roll bets', hard: 'Hardways',
+    pass: 'Pass', dontPass: 'Don’t pass', passOdds: 'Pass odds', dontOdds: 'Don’t pass odds', field: 'Field', any7: 'Any seven', anyCraps: 'Any craps',
+    pay: { pass: '1:1', dontPass: '1:1, 12 is a push', passOdds: '2:1, 3:2 or 6:5', dontOdds: '1:2, 2:3 or 5:6', field: '1:1; 2 pays 2:1, 12 pays 3:1', any7: '4:1', anyCraps: '7:1' },
+    takeBack: 'Take bets back', roll: 'Roll', rolled: 'Rolled {n}', newPoint: 'That is the new point', madePoint: 'The point is made', sevenOut: 'Seven out',
+    oddsMax: 'That is the largest Odds bet for this point.',
+  },
+  sicbo: {
+    hint: 'Pick a chip and bet on how three dice land', small: 'Small', big: 'Big', odd: 'Odd', even: 'Even',
+    sub: { small: 'total 4–10, 1:1', big: 'total 11–17, 1:1', odd: 'no triple, 1:1', even: 'no triple, 1:1' },
+    totals: 'Exact total', single: 'One number (1, 2 or 3:1)', double: 'Double', triple: 'Specific triple', anyTriple: 'Any triple', combo: 'Two different numbers', roll: 'Roll',
+  },
+  bigsix: { hint: 'Pick a chip and bet on a symbol', stops: '{n} stop | {n} stops', spin: 'Spin', landed: 'The wheel stopped on {n}' },
+  slots: {
+    hint: 'Choose a bet and spin', lines: '10 lines, left to right', freeLeft: 'Free spins: {n}. Wins are doubled', total: 'Total bet', spin: 'Spin', auto: '10 in a row', stop: 'Stop ({n} left)',
+    lineWin: 'Line {n}: {count} ×', freeRound: 'Free spins! {n} so far', afterFree: '{n} free spins, {sum} paid', paid: '{sum} paid', none: 'No winning line',
+  },
+  videopoker: {
+    hint: 'Place a bet and deal', hintHold: 'Tap the cards you want to hold', held: 'Held', draw: 'Draw the rest', nothing: 'No winning hand',
+    rule: {
+      made: 'A made hand: hold every card that is part of it', royal4: 'Four cards to a royal flush', trips: 'Hold the three of a kind', sf4: 'Four cards to a straight flush', twoPair: 'Hold both pairs',
+      highPair: 'Hold the high pair', royal3: 'Three cards to a royal flush', flush4: 'Four cards to a flush', lowPair: 'Hold the low pair', straight4: 'Four in a row, open at both ends',
+      highSuited2: 'Two high cards of one suit', sf3: 'Three cards to a straight flush', high2: 'The two lowest of your high cards', tenSuited: 'A ten with a jack, queen or king of its suit', high1: 'Hold the high card', none: 'Nothing worth holding: draw five',
+    },
+  },
+  keno: {
+    hint: 'Pick from 1 to 10 numbers', picked: 'Numbers picked: {n} of {max}', clear: 'Clear the numbers', hits: 'Hits', pays: 'Pays', chance: 'Chance', side: 'What each hit pays for your numbers appears here.',
+    quick: 'Random numbers', draw: 'Draw', max: 'You can pick up to 10 numbers.', result: 'You hit {hits} of {picks}', oneIn: '1 in {n}',
+  },
+  crash: {
+    hint: 'Place a bet and choose when to cash out automatically', auto: 'Cash out automatically at', manual: 'by hand', start: 'Launch', cash: 'Take {n}', crashed: 'It fell!', out: 'You left at {x}', lost: 'The rocket fell at {x}',
+  },
+  plinko: { hint: 'Choose the risk and the rows, then drop a ball', low: 'Low risk', medium: 'Medium', high: 'High', rows: '{n} rows', drop: 'Drop a ball', landed: 'The ball landed on {x}' },
+  mines: {
+    hint: 'Choose how many mines there are and start', hintPlay: 'Open a tile or take your winnings', now: 'Now:', next: 'After the next one:', chance: 'Chance it is safe:', count: 'Mines: {n}', countLabel: 'Number of mines',
+    start: 'Start', cash: 'Take {n}', boom: 'A mine!', cashed: 'You took your winnings at {x}', tile: { shut: 'Tile {n}, closed', gem: 'Tile {n}, crystal', mine: 'Tile {n}, mine' },
+  },
+  holdem: {
+    hint: 'Choose your rivals and sit down', sit: 'Take a seat',
+    about: 'The blinds are 5 and 10. Your chips return to your balance when you leave the table. If you leave in the middle of a hand, you lose only what is already in the pot.',
+    rivals: 'Rivals', buyIn: 'Chips', join: 'Sit down with {n}', button: 'Dealer button', pot: 'Pot', check: 'Check', call: 'Call {n}', raiseTo: 'Raise to {n}', betTo: 'Bet {n}', allin: 'All-in {n}',
+    size: 'Bet size', min: 'Min', halfPot: '½ pot', fullPot: 'Pot', max: 'Max', nextHand: 'Next hand', rebuy: 'Buy back to {n}', leave: 'Leave with {n}', waiting: 'The others are playing…', coach: 'Show my odds',
+    winner: 'Winner: {who}', takes: 'Takes the pot', broke: 'You are out of chips. Buy back in or leave the table.',
+    oddsCall: 'About {eq} to win against random hands. A call pays off above {need}.', oddsFree: 'About {eq} to win against random hands.',
+    did: { sb: 'Small blind {n}', bb: 'Big blind {n}', fold: 'Folds', check: 'Checks', call: 'Calls {n}', bet: 'Bets {n}', raise: 'Raises to {n}', allin: 'All-in' },
+    bots: {
+      boris: { name: 'Boris', trait: 'plays few hands' }, mila: { name: 'Mila', trait: 'raises often' }, viktor: { name: 'Viktor', trait: 'calls almost anything' },
+      elena: { name: 'Elena', trait: 'plays solid' }, rado: { name: 'Rado', trait: 'bluffs' },
+    },
+  },
+  stats: {
+    lead: 'How much has come back to you so far, next to what is expected in the long run. Over a few rounds the gap can be large.',
+    game: 'Game', rounds: 'Rounds', wagered: 'Wagered', net: 'Result', best: 'Best round', actual: 'Returned so far', expected: 'Expected', none: 'depends on play',
+    reset: 'Start over', resetAsk: 'Start over?', resetText: 'Your statistics are erased and the balance goes back to {n} credits.', cancel: 'Cancel',
+    empty: 'You have not played any rounds yet. Statistics appear after your first bet.', pick: 'Pick a game',
+  },
+  dialog: {
+    how: 'How to play', pays: 'Payouts', strategy: 'Strategy', hands: 'Hands', close: 'Close', goal: 'The aim', edgeBest: 'House edge with best play: {n}',
+    edgeNone: 'No house edge: you play against the others at the table',
+    truth: 'Good strategy shrinks the loss, it does not turn it into a profit. In every game against the house the expected result stays negative.',
+    chart: { title: 'Basic strategy', dealer: 'Dealer’s card', hard: 'Hard hands', soft: 'Soft hands (with an ace)', pair: 'Pairs', H: 'Hit', S: 'Stand', D: 'Double, else hit', DS: 'Double, else stand', P: 'Split', mark: { H: 'H', S: 'S', D: 'D', DS: 'Ds', P: 'P' } },
+    ranking: 'Hand ranking, strongest first',
+    matrix: {
+      title: 'Which hands to open with', about: 'Above the diagonal the cards share a suit (s), below it they do not (o). The chart is for a six-seat table when nobody has raised before you.',
+      t1: 'From any seat', t2: 'From middle or late position', t3: 'Only from the button or small blind', t0: 'Fold',
+    },
+    vpOrder: 'Hold the first thing on this list that you have',
+  },
+  pays: {
+    bet: 'Bet', pay: 'Pays', edge: 'House edge', hand: 'Hand', perLine: 'Pays times the line bet', scatter: 'Clay tokens anywhere, times the total bet',
+    free: 'Free spins', wildNote: 'The crystal stands in for every symbol except the clay token.',
+    bjNatural: 'Blackjack (ace and 10)', bjWin: 'Regular win', bjInsurance: 'Insurance',
+    antePlay: 'Ante and Play', raiseTable: 'The Raise bet pays by your hand', pairOrLess: 'Pair or lower',
+    warMain: 'Higher card', warTie: 'Tie', warBattle: 'War won', warBattlePay: '1:1 on the first bet only',
+    picks: 'Numbers picked', returns: 'Returns', target: 'Target', reach: 'Chance to reach it', risk: 'Risk', edgeSlot: 'Chance of an end slot',
+    openedMines: 'Mines', after: 'After {n}', most: 'Pays up to', placeN: 'Place {a} or {b}', hardN: 'Hard {a} or {b}', totalN: 'Total {a} or {b}', perUnit: 'Pays times the bet',
+    smallBig: 'Small, big, odd, even', symbol: 'Symbol', stops: 'Stops out of 54', joker: 'J or ★',
+  },
+}

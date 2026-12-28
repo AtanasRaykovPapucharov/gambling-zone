@@ -1,0 +1,39 @@
+{
+  "name": "gambling-zone",
+  "version": "2.0.0",
+  "description": "Gambling Zone: a gamebook set in Sofia, 2135, with a sixteen-game casino inside. Bulgarian and English.",
+  "productName": "Хазартна зона",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "test": "vitest run",
+    "lint": "eslint \"src/**/*.{js,vue}\" \"test/**/*.js\"",
+    "postinstall": "quasar prepare --silent"
+  },
+  "dependencies": {
+    "@fontsource-variable/literata": "^6.0.1",
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
+    "@quasar/extras": "^2.1.0",
+    "pinia": "^4.1.1",
+    "quasar": "^2.37.0",
+    "vue": "^3.5.48",
+    "vue-i18n": "^11.6.0",
+    "vue-router": "^5.7.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@quasar/app-vite": "^3.11.0",
+    "autoprefixer": "^10.4.27",
+    "eslint": "^10.8.0",
+    "eslint-plugin-vue": "^10.8.0",
+    "globals": "^17.4.0",
+    "postcss": "^8.5.8",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">= 26 || ^24 || ^22.22"
+  }
+}
