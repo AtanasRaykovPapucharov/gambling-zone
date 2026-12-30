@@ -36,6 +36,10 @@ export default defineConfig(() => ({
   htmlVariables: { site },
 
   build: {
+    // <gbh-hub-link> е custom element от gamebookhub.com/embed/hub-link.js
+    viteVuePluginOptions: {
+      template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('gbh-') } }
+    },
     vueRouterMode: 'hash', // 'history' needs a server rewrite to index.html
     publicPath: './', // Game Book Hub: работи и под gamebookhub.com/gamblingzone/
     extendViteConf(conf) {

@@ -7,7 +7,7 @@
           <h1 class="display name">{{ $t(`games.${game.id}.name`) }}</h1>
         </template>
         <template v-else>
-          <HubBack />
+          <gbh-hub-link class="hub-link"></gbh-hub-link>
           <router-link :to="{ name: 'title' }" class="brand" :aria-label="`${$t('app.name')}, ${$t('nav.home')}`"><AppMark size="32" /><span class="display">{{ $t('app.name') }}</span></router-link>
           <q-btn v-if="$q.screen.gt.sm" flat no-caps :to="{ name: 'lobby' }" exact-active-class="here" :label="$t('nav.casino')" />
           <q-btn v-if="$q.screen.gt.sm" flat no-caps :to="{ name: 'archive' }" exact-active-class="here" :label="$t('nav.archive')" />
@@ -81,7 +81,6 @@
 </template>
 
 <script setup>
-import HubBack from '@/components/HubBack.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppMark from '@/components/ui/AppMark.vue'
